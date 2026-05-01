@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣走向民主 ｜ 超強互動學習</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f0fdf4; /* 淺綠底色，充滿活力 */
+            color: #333;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #ec4899, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hidden-section { display: none; }
+        
+        /* 記憶輪播動畫 */
+        .carousel-item {
+            animation: slideInRight 0.5s forwards;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- 導覽列 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4 overflow-x-auto whitespace-nowrap">
+                <div class="font-black text-2xl gradient-text mr-6">🚀 台灣民主路</div>
+                <div class="flex space-x-2 sm:space-x-4">
+                    <button onclick="showSection('study')" class="nav-btn px-3 sm:px-4 py-2 rounded-full bg-blue-100 text-blue-600 font-bold hover:bg-blue-200 transition">重點學習</button>
+                    <button onclick="showSection('memory')" class="nav-btn px-3 sm:px-4 py-2 rounded-full bg-pink-100 text-pink-600 font-bold hover:bg-pink-200 transition">記憶模式</button>
+                    <button onclick="showSection('review')" class="nav-btn px-3 sm:px-4 py-2 rounded-full bg-orange-100 text-orange-600 font-bold hover:bg-orange-200 transition">快速複習</button>
+                    <button onclick="showSection('quiz')" class="nav-btn px-3 sm:px-4 py-2 rounded-full bg-green-100 text-green-600 font-bold hover:bg-green-200 transition">高強測驗</button>
+                    <button onclick="showSection('leaderboard')" class="nav-btn px-3 sm:px-4 py-2 rounded-full bg-purple-100 text-purple-600 font-bold hover:bg-purple-200 transition">排行榜</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主內容區 -->
+    <main class="max-w-6xl mx-auto px-4 mt-8">
+
+        <!-- 1. 重點學習區 -->
+        <section id="study" class="fade-in">
+            <h2 class="text-3xl font-black text-center mb-8 text-blue-600">🎯 五大關鍵階段</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 卡片 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover border-t-8 border-blue-400 cursor-pointer" onclick="toggleDetail('detail-1')">
+                    <div class="text-4xl mb-2">🤝</div>
+                    <h3 class="text-2xl font-bold mb-2">接：戰後接收</h3>
+                    <p class="text-gray-600 font-bold">1945年台灣回歸，人民充滿期待。</p>
+                    <div id="detail-1" class="hidden mt-4 pt-4 border-t border-gray-200 text-sm text-gray-700">
+                        結束日本50年統治，初期台灣人民熱烈歡迎政府，期待全新的開始。
+                    </div>
+                </div>
+                <!-- 卡片 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover border-t-8 border-orange-400 cursor-pointer" onclick="toggleDetail('detail-2')">
+                    <div class="text-4xl mb-2">🌪️</div>
+                    <h3 class="text-2xl font-bold mb-2">亂：治理問題</h3>
+                    <p class="text-gray-600 font-bold">貪污、失業、物價飛漲，人民失望。</p>
+                    <div id="detail-2" class="hidden mt-4 pt-4 border-t border-gray-200 text-sm text-gray-700">
+                        受國共內戰影響物資短缺，加上官員貪污與差別待遇(優先任用外省人)，導致民怨累積。
+                    </div>
+                </div>
+                <!-- 卡片 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover border-t-8 border-red-400 cursor-pointer" onclick="toggleDetail('detail-3')">
+                    <div class="text-4xl mb-2">💥</div>
+                    <h3 class="text-2xl font-bold mb-2">爆：二二八事件</h3>
+                    <p class="text-gray-600 font-bold">查緝私菸引爆全台抗議與衝突。</p>
+                    <div id="detail-3" class="hidden mt-4 pt-4 border-t border-gray-200 text-sm text-gray-700">
+                        1947年爆發。結果造成大量死傷、菁英被捕，人民從此不敢談論政治(政治恐懼)。
+                    </div>
+                </div>
+                <!-- 卡片 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover border-t-8 border-gray-600 cursor-pointer" onclick="toggleDetail('detail-4')">
+                    <div class="text-4xl mb-2">🔒</div>
+                    <h3 class="text-2xl font-bold mb-2">鎖：戒嚴時期</h3>
+                    <p class="text-gray-600 font-bold">限制自由，國家安全為由的高壓控制。</p>
+                    <div id="detail-4" class="hidden mt-4 pt-4 border-t border-gray-200 text-sm text-gray-700">
+                        自1949年起。限制「言論、出版、集會」三大自由。無公平審判，禁書禁歌。
+                    </div>
+                </div>
+                <!-- 卡片 5 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover border-t-8 border-green-400 cursor-pointer" onclick="toggleDetail('detail-5')">
+                    <div class="text-4xl mb-2">🕊️</div>
+                    <h3 class="text-2xl font-bold mb-2">開：民主發展</h3>
+                    <p class="text-gray-600 font-bold">解嚴、投票、公民參與，抗爭換來改革。</p>
+                    <div id="detail-5" class="hidden mt-4 pt-4 border-t border-gray-200 text-sm text-gray-700">
+                        1987年解嚴。隨後開放黨禁報禁、推動總統直選與公民投票。民主是爭取來的！
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 記憶模式區 -->
+        <section id="memory" class="hidden-section fade-in text-center">
+            <h2 class="text-3xl font-black mb-4 text-pink-600">🧠 劇情記憶法 (必考主線)</h2>
+            <p class="text-lg mb-8 font-bold text-gray-600">把歷史當電影看，記住這條線直接拿 70% 分數！</p>
+            
+            <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+                <div class="bg-blue-100 p-6 rounded-full w-32 h-32 flex flex-col justify-center shadow-lg border-4 border-blue-300">
+                    <span class="text-3xl mb-1">😃</span><span class="font-bold text-blue-700">期待</span>
+                </div>
+                <div class="text-2xl text-gray-400 font-bold">➜</div>
+                <div class="bg-orange-100 p-6 rounded-full w-32 h-32 flex flex-col justify-center shadow-lg border-4 border-orange-300">
+                    <span class="text-3xl mb-1">😞</span><span class="font-bold text-orange-700">失望</span>
+                </div>
+                <div class="text-2xl text-gray-400 font-bold">➜</div>
+                <div class="bg-red-100 p-6 rounded-full w-32 h-32 flex flex-col justify-center shadow-lg border-4 border-red-300">
+                    <span class="text-3xl mb-1">🔥</span><span class="font-bold text-red-700">衝突</span>
+                </div>
+                <div class="text-2xl text-gray-400 font-bold">➜</div>
+                <div class="bg-gray-200 p-6 rounded-full w-32 h-32 flex flex-col justify-center shadow-lg border-4 border-gray-400">
+                    <span class="text-3xl mb-1">⛓️</span><span class="font-bold text-gray-700">控制</span>
+                </div>
+                <div class="text-2xl text-gray-400 font-bold">➜</div>
+                <div class="bg-green-100 p-6 rounded-full w-32 h-32 flex flex-col justify-center shadow-lg border-4 border-green-300">
+                    <span class="text-3xl mb-1">🗳️</span><span class="font-bold text-green-700">民主</span>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-yellow-50 p-6 rounded-2xl border-l-8 border-yellow-400 text-left max-w-2xl mx-auto shadow-md">
+                <h3 class="font-black text-xl mb-2 text-yellow-700">💡 必背公式</h3>
+                <ul class="text-lg space-y-2 font-bold text-gray-700">
+                    <li>✓ 民主 = <span class="text-red-500">抗爭</span> + 改革 + 參與</li>
+                    <li>✓ 戒嚴 = 控制自由 + <span class="text-blue-500">國家安全理由</span></li>
+                    <li>✓ 二二八 = 偶發事件 + 壓制 + <span class="text-purple-500">長期恐懼影響</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. 快速複習區 -->
+        <section id="review" class="hidden-section fade-in text-center">
+            <h2 class="text-3xl font-black mb-8 text-orange-600">⏱️ 10秒字卡輪播</h2>
+            <div class="max-w-xl mx-auto bg-white p-8 rounded-3xl shadow-2xl relative overflow-hidden h-64 flex items-center justify-center border-4 border-orange-200">
+                <div id="flashcard" class="text-2xl font-black text-gray-800 carousel-item w-full">
+                    點擊下方按鈕開始快速複習！
+                </div>
+            </div>
+            <div class="mt-8 flex justify-center space-x-4">
+                <button onclick="prevCard()" class="px-6 py-3 bg-gray-200 rounded-full font-bold hover:bg-gray-300 shadow">⬅️ 上一張</button>
+                <button onclick="startAutoPlay()" class="px-6 py-3 bg-orange-500 text-white rounded-full font-bold hover:bg-orange-600 shadow-lg">自動播放 (3秒)</button>
+                <button onclick="nextCard()" class="px-6 py-3 bg-gray-200 rounded-full font-bold hover:bg-gray-300 shadow">下一張 ➡️</button>
+            </div>
+        </section>
+
+        <!-- 4. 測驗系統區 -->
+        <section id="quiz" class="hidden-section fade-in">
+            <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-xl border-t-8 border-green-500">
+                <!-- 登入畫面 -->
+                <div id="quiz-login" class="text-center">
+                    <h2 class="text-3xl font-black mb-4 text-green-600">🔥 民主之路・總複習挑戰</h2>
+                    <p class="mb-6 text-gray-600 font-bold">隨機抽出 10 題，準備好挑戰你的記憶力了嗎？</p>
+                    <input type="text" id="studentName" placeholder="輸入你的姓名/座號" class="w-full max-w-sm px-4 py-3 rounded-xl border-2 border-green-200 focus:outline-none focus:border-green-500 mb-6 text-center text-lg font-bold">
+                    <br>
+                    <button onclick="startQuiz()" class="px-8 py-4 bg-gradient-to-r from-green-400 to-green-600 text-white rounded-full font-black text-xl hover:scale-105 transition shadow-lg w-full max-w-sm">開始測驗</button>
+                </div>
+
+                <!-- 測驗進行中畫面 -->
+                <div id="quiz-active" class="hidden">
+                    <div class="flex justify-between items-center mb-6 border-b pb-4">
+                        <span class="font-bold text-gray-500 text-lg">題目 <span id="q-current" class="text-green-600 text-2xl">1</span> / 10</span>
+                        <span class="font-bold text-gray-500 bg-gray-100 px-4 py-1 rounded-full">正確率：<span id="q-score" class="text-green-600">0</span>%</span>
+                    </div>
+                    
+                    <h3 id="question-text" class="text-2xl font-black mb-6 text-gray-800 leading-relaxed"></h3>
+                    
+                    <div id="options-container" class="space-y-3">
+                        <!-- 選項按鈕由 JS 生成 -->
+                    </div>
+
+                    <div id="feedback-msg" class="mt-6 text-center font-black text-xl h-8 opacity-0 transition-opacity duration-300"></div>
+                </div>
+
+                <!-- 測驗完成畫面 -->
+                <div id="quiz-result" class="hidden text-center">
+                    <div class="text-6xl mb-4">🏆</div>
+                    <h2 class="text-3xl font-black mb-2 text-gray-800">測驗完成！</h2>
+                    <p class="text-lg text-gray-600 font-bold mb-6"><span id="result-name" class="text-green-600"></span> 同學，你的最終成績是：</p>
+                    <div class="text-6xl font-black text-green-500 mb-8"><span id="final-score"></span> 分</div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-xl text-left mb-6 h-48 overflow-y-auto">
+                        <h4 class="font-bold text-red-500 mb-2">錯誤題目檢討：</h4>
+                        <ul id="wrong-list" class="list-disc pl-5 text-sm text-gray-700 space-y-1"></ul>
+                    </div>
+
+                    <!-- 提交成績按鈕 -->
+                    <button id="submitBtn" onclick="submitToGAS()" class="px-8 py-4 bg-blue-500 text-white rounded-full font-black text-lg hover:bg-blue-600 transition shadow-lg w-full max-w-sm mb-4">
+                        📡 繳交成績給老師
+                    </button>
+                    <p id="submit-status" class="text-sm font-bold text-green-600 hidden">✅ 成績已成功送出！</p>
+                    
+                    <br>
+                    <button onclick="resetQuiz()" class="px-8 py-3 bg-gray-200 text-gray-700 rounded-full font-bold hover:bg-gray-300 transition w-full max-w-sm">再測一次</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 排行榜區 -->
+        <section id="leaderboard" class="hidden-section fade-in">
+            <h2 class="text-3xl font-black text-center mb-8 text-purple-600">🏆 學習達人榜</h2>
+            <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border-2 border-purple-100">
+                <table class="w-full text-left">
+                    <thead class="bg-purple-50">
+                        <tr>
+                            <th class="px-6 py-4 font-black text-purple-800">排名</th>
+                            <th class="px-6 py-4 font-black text-purple-800">挑戰者</th>
+                            <th class="px-6 py-4 font-black text-purple-800">分數</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="px-6 py-4 text-2xl font-black text-yellow-500">1</td>
+                            <td class="px-6 py-4 font-bold">王小明 (範例)</td>
+                            <td class="px-6 py-4 font-black text-green-600">100</td>
+                        </tr>
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="px-6 py-4 text-2xl font-black text-gray-400">2</td>
+                            <td class="px-6 py-4 font-bold">陳大山 (範例)</td>
+                            <td class="px-6 py-4 font-black text-green-600">90</td>
+                        </tr>
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="px-6 py-4 text-2xl font-black text-orange-400">3</td>
+                            <td class="px-6 py-4 font-bold">林小華 (範例)</td>
+                            <td class="px-6 py-4 font-black text-green-600">90</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-black text-gray-500">4</td>
+                            <td class="px-6 py-4 font-bold">張阿貓 (範例)</td>
+                            <td class="px-6 py-4 font-black text-green-600">80</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- 老師請注意：請將下方的字串替換為您部署 GAS 後取得的 Web App URL ---
+        const GAS_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE"; 
+
+        // 1. 頁面切換邏輯
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden-section'));
+            document.getElementById(sectionId).classList.remove('hidden-section');
+        }
+
+        // 2. 卡片展開邏輯
+        function toggleDetail(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // 3. 快速複習字卡資料
+        const flashcards = [
+            "【1945接收】台灣結束日本統治，人民期待",
+            "【治理問題】物價飛漲、貪污、差別待遇",
+            "【1947二二八】查緝私菸不當引爆全台抗議",
+            "【二二八影響】大量死傷，人民不敢談論政治",
+            "【1949戒嚴】以國家安全為由，實施高壓統治",
+            "【戒嚴限制】限制言論、出版、集會三大自由",
+            "【1987解嚴】抗爭換來改革，開啟民主化",
+            "【民主發展】開放黨禁、總統直選、公民投票",
+            "【易錯觀念】民主是爭取來的，不是自然產生的！"
+        ];
+        let cardIndex = 0;
+        let autoPlayInterval;
+
+        function updateCard() {
+            const el = document.getElementById('flashcard');
+            el.style.animation = 'none';
+            el.offsetHeight; /* trigger reflow */
+            el.style.animation = null;
+            el.textContent = flashcards[cardIndex];
+            el.classList.add('carousel-item');
+        }
+
+        function nextCard() {
+            cardIndex = (cardIndex + 1) % flashcards.length;
+            updateCard();
+        }
+
+        function prevCard() {
+            cardIndex = (cardIndex - 1 + flashcards.length) % flashcards.length;
+            updateCard();
+        }
+
+        function startAutoPlay() {
+            if(autoPlayInterval) clearInterval(autoPlayInterval);
+            nextCard();
+            autoPlayInterval = setInterval(nextCard, 3000);
+            alert("已開啟自動播放！");
+        }
+
+        // 4. 測驗系統邏輯與題庫
+        // 精選 20 題 (涵蓋基礎、進階、陷阱)，每次隨機抽 10 題
+        const questionBank = [
+            { q: "1945年第二次世界大戰結束後，台灣由哪個政府代表盟軍接收？", options: ["日本政府", "美國政府", "中華民國政府", "聯合國"], ans: 2 },
+            { q: "戰後初期，台灣人民為何對政府感到「失望」？", options: ["因為政府馬上宣布解嚴", "因為發生了貪污、失業與物價飛漲", "因為政府規定大家只能講日語", "因為政府開放了太多政黨"], ans: 1 },
+            { q: "引爆二二八事件的直接導火線是什麼？", options: ["政府查禁了流行歌曲", "政府宣布戒嚴", "查緝私菸人員處理失當", "要求總統直接民選"], ans: 2 },
+            { q: "二二八事件對台灣社會造成什麼長期的影響？", options: ["人民變得熱衷參與政治", "導致菁英傷亡，人民產生政治恐懼不敢談論政治", "促成台灣立刻走向民主化", "讓物價恢復了平穩"], ans: 1 },
+            { q: "【易錯陷阱】戒嚴時期，政府主要限制了人民的哪三種自由？", options: ["言論、出版、集會自由", "居住、遷徙、宗教自由", "就業、結婚、生育自由", "投票、罷免、創制自由"], ans: 0 },
+            { q: "台灣在哪一年宣布「解嚴」，成為民主發展的關鍵轉捩點？", options: ["1945年", "1947年", "1987年", "1996年"], ans: 2 },
+            { q: "【進階題】戰後初期，政府優先任用外省人擔任公務員，這造成了什麼結果？", options: ["提高了行政效率", "讓台灣人覺得受到差別待遇，累積民怨", "促成了多元文化融合", "解決了當時的失業問題"], ans: 1 },
+            { q: "戒嚴時期，政府為何要查禁某些書籍和歌曲？", options: ["為了保護智慧財產權", "為了推廣古典音樂", "以國家安全為由，控制思想與言論", "因為那些書籍賣得太貴"], ans: 2 },
+            { q: "【易錯陷阱】關於「民主」的發展，下列敘述何者正確？", options: ["政府會自動把權力還給人民", "民主是自然而然發生的", "民主是由人民透過不斷抗爭與爭取才獲得的", "只要有投票就代表有完全的民主"], ans: 2 },
+            { q: "下列哪一項是台灣民主化過程中的重要成果？", options: ["實施報禁", "總統由人民直接選舉", "成立專賣局", "宣布戒嚴"], ans: 1 },
+            { q: "二二八事件發生的年份是哪一年？", options: ["1945年", "1947年", "1949年", "1987年"], ans: 1 },
+            { q: "戒嚴時期，如果人民公開批評政府，最有可能面臨什麼結果？", options: ["獲得政府的獎勵", "被邀請加入政府", "遭到逮捕甚至沒有公平審判", "成為網路紅人"], ans: 2 },
+            { q: "什麼是「轉型正義」的主要目的之一？", options: ["把政府改成公司", "為過去威權時期的受害者平反與還原歷史真相", "強迫所有人改變宗教信仰", "改變國家的經濟政策"], ans: 1 },
+            { q: "現代公民可以透過什麼方式參與政治？", options: ["只能透過當選總統", "只能透過暴力抗爭", "透過投票、連署、參加公聽會等合法方式", "公民不能參與政治"], ans: 2 },
+            { q: "戰後初期台灣物價飛漲，主要受到哪一場戰爭的牽連影響？", options: ["第一次世界大戰", "韓戰", "越戰", "國共內戰"], ans: 3 }
+        ];
+
+        let testQuestions = [];
+        let currentQIndex = 0;
+        let correctCount = 0;
+        let studentData = { name: "", score: 0, time: 0, correctList: [], wrongList: [] };
+        let startTime = 0;
+
+        function startQuiz() {
+            const nameInput = document.getElementById('studentName').value.trim();
+            if(!nameInput) {
+                alert("請先輸入姓名或座號喔！");
+                return;
+            }
+            studentData.name = nameInput;
+            studentData.correctList = [];
+            studentData.wrongList = [];
+            
+            // 隨機選 10 題 (這裡題庫目前15題，打散選10)
+            testQuestions = [...questionBank].sort(() => 0.5 - Math.random()).slice(0, 10);
+            
+            currentQIndex = 0;
+            correctCount = 0;
+            startTime = new Date().getTime();
+            
+            document.getElementById('quiz-login').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = testQuestions[currentQIndex];
+            document.getElementById('q-current').textContent = currentQIndex + 1;
+            document.getElementById('q-score').textContent = currentQIndex === 0 ? 0 : Math.round((correctCount/currentQIndex)*100);
+            document.getElementById('question-text').textContent = q.q;
+            
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+            
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left px-6 py-4 rounded-xl border-2 border-gray-200 hover:border-green-400 hover:bg-green-50 font-bold text-gray-700 transition duration-200 text-lg";
+                btn.textContent = `${['A', 'B', 'C', 'D'][index]}. ${opt}`;
+                btn.onclick = () => checkAnswer(index, btn);
+                optsContainer.appendChild(btn);
+            });
+            
+            document.getElementById('feedback-msg').style.opacity = 0;
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            // 停用所有按鈕防止連點
+            const btns = document.getElementById('options-container').querySelectorAll('button');
+            btns.forEach(b => b.onclick = null);
+            
+            const q = testQuestions[currentQIndex];
+            const msgEl = document.getElementById('feedback-msg');
+            msgEl.style.opacity = 1;
+            
+            if(selectedIndex === q.ans) {
+                // 答對
+                btnElement.classList.replace('border-gray-200', 'border-green-500');
+                btnElement.classList.replace('hover:bg-green-50', 'bg-green-500');
+                btnElement.classList.replace('text-gray-700', 'text-white');
+                msgEl.innerHTML = '✅ 答對了！太厲害了！';
+                msgEl.className = "mt-6 text-center font-black text-xl h-8 text-green-500 transition-opacity duration-300";
+                correctCount++;
+                studentData.correctList.push(q.q);
+            } else {
+                // 答錯
+                btnElement.classList.replace('border-gray-200', 'border-red-500');
+                btnElement.classList.replace('hover:bg-green-50', 'bg-red-100');
+                
+                // 標示正確答案
+                btns[q.ans].classList.replace('border-gray-200', 'border-green-500');
+                btns[q.ans].classList.add('bg-green-100');
+                
+                msgEl.innerHTML = '❌ 答錯囉！記住正確答案！';
+                msgEl.className = "mt-6 text-center font-black text-xl h-8 text-red-500 transition-opacity duration-300";
+                studentData.wrongList.push(q.q);
+            }
+            
+            setTimeout(() => {
+                currentQIndex++;
+                if(currentQIndex < testQuestions.length) {
+                    loadQuestion();
+                } else {
+                    endQuiz();
+                }
+            }, 1500);
+        }
+
+        function endQuiz() {
+            const endTime = new Date().getTime();
+            studentData.time = Math.round((endTime - startTime) / 1000); // 經過秒數
+            studentData.score = correctCount * 10; // 1題10分
+            
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            
+            document.getElementById('result-name').textContent = studentData.name;
+            document.getElementById('final-score').textContent = studentData.score;
+            
+            const wrongUl = document.getElementById('wrong-list');
+            wrongUl.innerHTML = '';
+            if(studentData.wrongList.length === 0) {
+                wrongUl.innerHTML = '<li class="text-green-600 font-bold">太神啦！全對，沒有錯誤題目！💯</li>';
+            } else {
+                studentData.wrongList.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    wrongUl.appendChild(li);
+                });
+            }
+
+            // 重置提交按鈕狀態
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').classList.replace('bg-gray-400', 'bg-blue-500');
+            document.getElementById('submitBtn').textContent = '📡 繳交成績給老師';
+            document.getElementById('submit-status').classList.add('hidden');
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-login').classList.remove('hidden');
+        }
+
+        // 5. 傳送資料到 Google Apps Script (GAS)
+        function submitToGAS() {
+            if (GAS_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE") {
+                alert("請老師先在程式碼中替換 GAS_URL 才能將成績上傳雲端喔！\n(但您目前的分數已在畫面上顯示)");
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.classList.replace('bg-blue-500', 'bg-gray-400');
+            btn.textContent = '傳送中...';
+
+            fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors', // 避免跨域問題
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(studentData)
+            })
+            .then(() => {
+                document.getElementById('submit-status').classList.remove('hidden');
+                btn.textContent = '已繳交';
+            })
+            .catch((error) => {
+                alert("傳送失敗，請檢查網路連線。");
+                btn.disabled = false;
+                btn.classList.replace('bg-gray-400', 'bg-blue-500');
+                btn.textContent = '📡 再次嘗試繳交';
+            });
+        }
+
+        // 預設顯示重點學習區
+        showSection('study');
+    </script>
+</body>
+</html>
